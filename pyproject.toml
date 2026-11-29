@@ -10,6 +10,10 @@ m2 = [
     "stanza==1.15.0",
     "torch==2.15.0",
 ]
+m3 = [
+    "gensim==4.4.0",
+    "scikit-learn==1.6.1",
+]
 notebook = [
     "jupyterlab==4.6.4",
     "matplotlib==3.11.2",

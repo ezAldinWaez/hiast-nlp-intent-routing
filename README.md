@@ -2,9 +2,9 @@
 
 Route an English request to a supported intent or reject it as out_of_scope.
 
-Start with [M1 — Lexical baseline](notebooks/M01-lexical-baseline.ipynb), then [M2 — Linguistic features](notebooks/M02-linguistic-features.ipynb). Each notebook keeps its task description, experiments, saved results, and interpretation together.
+Start with [M1 — Lexical baseline](notebooks/M01-lexical-baseline.ipynb), then [M2 — Linguistic features](notebooks/M02-linguistic-features.ipynb) and [M3 — Vector representations](notebooks/M03-vector-representations.ipynb). Each notebook keeps its task description, experiments, saved results, and interpretation together.
 
-Releases: [M1 / S03](https://github.com/ezAldinWaez/hiast-nlp-intent-routing/releases/tag/s03) · [M2 / S05](https://github.com/ezAldinWaez/hiast-nlp-intent-routing/releases/tag/s05).
+Releases: [M1 / S03](https://github.com/ezAldinWaez/hiast-nlp-intent-routing/releases/tag/s03) · [M2 / S05](https://github.com/ezAldinWaez/hiast-nlp-intent-routing/releases/tag/s05) · [M3 / S07](https://github.com/ezAldinWaez/hiast-nlp-intent-routing/releases/tag/s07).
 
 ## Reading after S03
 
@@ -40,7 +40,20 @@ uv run --group notebook --group m2 jupyter lab notebooks/M02-linguistic-features
 
 Use S04's English models, stored locally in `data/models/`. Allow several minutes for CPU annotation. Saved outputs can be read without installing Stanza or its models.
 
-Both milestones use the same supported training data and validation protocol. `oos_train` and the final-test splits stay unused. M2's conclusions describe development results, not final-test performance.
+### M3 — Vector representations
+
+M3 compares the retained Jaccard baseline with TF–IDF, LSA, and mean pretrained GloVe vectors using nearest-neighbor retrieval and threshold-based rejection. All three milestones use the same supported training requests and validation protocol, with `oos_train` and the final-test splits reserved.
+
+Use Python 3.12 for the verified CPU setup. From the model root, fetch the dataset and prepare the GloVe cache once with internet access:
+
+~~~sh
+git lfs pull
+uv sync --locked --python 3.12 --group notebook --group m3
+uv run --locked --group notebook --group m3 python -m lib.glove
+uv run --locked --group notebook --group m3 jupyter lab notebooks/M03-vector-representations.ipynb
+~~~
+
+Select the Python kernel from this environment. Once the dataset and GloVe cache are present, the notebook can run offline. Allow a few hundred MiB of disk space during preparation. The preparer checks the published archive checksum and caches the 400,000 English word vectors in ignored `data/models/`. The release contains 50-dimensional uncased vectors trained on English Wikipedia 2014 and Gigaword 5. [Stanford GloVe](https://nlp.stanford.edu/projects/glove/) · [Gensim release](https://github.com/RaRe-Technologies/gensim-data/releases/tag/glove-wiki-gigaword-50)
 
 The unchanged dataset is [CLINC150 / oos-eval](https://github.com/clinc/oos-eval/tree/828f8093932c8fe6ca7936c3d2e52903b1c523de), accompanying Larson et al., *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction* (2019), under [CC BY 3.0](https://github.com/clinc/oos-eval/blob/828f8093932c8fe6ca7936c3d2e52903b1c523de/LICENSE). The pinned revision and SHA-256 are recorded in [lib/data.py](lib/data.py).
 
